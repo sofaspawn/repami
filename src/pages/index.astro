@@ -4,6 +4,8 @@ import Torus from '../components/Torus.astro';
 import PixelComparison from '../components/PixelComparison.astro';
 import ProjectList from '../components/ProjectList.astro';
 import LifePlayground from '../components/LifePlayground.astro';
+
+const avatar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/assets/avatar.jpg';
 ---
 <!doctype html>
 <html lang="en">
@@ -13,12 +15,11 @@ import LifePlayground from '../components/LifePlayground.astro';
   <meta name="theme-color" content="#111110">
   <meta name="description" content="Hardik (sofaspawn) builds command-line tools, graphics experiments, and software in Rust, Go, and C. Explore selected projects and get in touch.">
   <title>hardik / sofaspawn</title>
-  <link rel="icon" href="/assets/avatar.jpg">
-
+  <link rel="icon" href={avatar}>
 </head>
 <body id="top">
   <header>
-    <a class="brand" href="#top"><img src="/assets/avatar.jpg" alt="" width="30" height="30">sofaspawn<span class="dot">.</span></a>
+    <a class="brand" href="#top"><img src={avatar} alt="" width="30" height="30">sofaspawn<span class="dot">.</span></a>
     <nav aria-label="Main navigation"><a href="#projects">projects</a><a href="#playground">playground</a><a href="#contact">contact</a></nav>
   </header>
   <main>
@@ -41,7 +42,20 @@ import LifePlayground from '../components/LifePlayground.astro';
       <div class="section-bar"><h2>Playground</h2><a href="https://github.com/sofaspawn/gameoflifers">Rust project ↗</a></div>
       <LifePlayground />
     </section>
-    <footer id="contact"><h2>Get in touch</h2><div><a href="mailto:h.m1nus.work@gmail.com">email ↗</a><a href="https://x.com/sofaspawn">x / twitter ↗</a></div></footer>
+    <footer id="contact">
+      <h2>Get in touch</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:h.m1nus.work@gmail.com"><span>Email</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="contact-link contact-social" href="https://x.com/sofaspawn">
+          <span class="contact-platform">X / Twitter</span>
+          <span>@sofaspawn</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </footer>
   </main>
 </body>
 </html>
+<script>
+  import '../scripts/scroll';
+</script>

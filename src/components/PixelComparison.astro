@@ -1,7 +1,10 @@
+---
+const assets = import.meta.env.BASE_URL.replace(/\/$/, '') + '/assets';
+---
 <article class="feature">
   <div class="comparison">
-    <img src="/assets/source.jpeg" alt="Original illustrated portrait" />
-    <img class="processed" src="/assets/pxlate.png" alt="The same portrait pixelated with pxlate" />
+    <img src={assets + '/source.jpeg'} alt="Original illustrated portrait" />
+    <img class="processed" src={assets + '/pxlate.png'} alt="The same portrait pixelated with pxlate" />
     <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
     <input type="range" value="55" min="0" max="100" aria-label="Percentage of pixelated image shown" />
   </div>

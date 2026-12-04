@@ -1,18 +1,17 @@
 ---
 const projects = [
-  ['cush', '>_', 'A custom shell written in Rust.', 'Rust'],
-  ['tima', '◷', 'A graphical timer, clock, and stopwatch built with raylib.', 'Rust'],
-  ['cashmap', '{ }', 'A hash map implemented from scratch in C.', 'C'],
-  ['servat', '▷', 'A video livestreaming project written in Go.', 'Go'],
-  ['srchngin_py', '⌕', 'A local file indexer that ranks matches with TF-IDF.', 'Python'],
+  ['cush', 'A custom shell written in Rust.', 'Rust'],
+  ['tima', 'A graphical timer, clock, and stopwatch built with raylib.', 'Rust'],
+  ['cashmap', 'A hash map implemented from scratch in C.', 'C'],
+  ['servat', 'A video livestreaming project written in Go.', 'Go'],
+  ['srchngin_py', 'A local file indexer that ranks matches with TF-IDF.', 'Python'],
 ];
 ---
 <div class="list">
-  {projects.map(([name, glyph, summary, lang]) => (
+  {projects.map(([name, summary, lang]) => (
     <a href={'https://github.com/sofaspawn/' + name}>
-      <span class="glyph" aria-hidden="true">{glyph}</span>
       <div><h3>{name}</h3><p>{summary}</p></div>
-      <small>{lang}</small><span class="arrow" aria-hidden="true">↗</span>
+      <span class="project-meta"><small>{lang}</small><span class="arrow" aria-hidden="true">↗</span></span>
     </a>
   ))}
 </div>
