@@ -1,7 +1,7 @@
 <div class="lab">
   <h3>Conway’s Game of Life</h3>
-  <p>A small browser edition of my terminal simulation. Watch a glider cross the grid and a blinker oscillate in place.</p>
-  <canvas width="480" height="160" aria-label="Conway’s Game of Life simulation"></canvas>
+  <p>A browser edition of my terminal simulation. New cells light up, old cells leave fading trails, and quiet boards reseed themselves while running.</p>
+  <canvas width="576" height="192" aria-label="Conway’s Game of Life simulation"></canvas>
   <div class="controls">
     <button type="button" data-play>Run</button>
     <button type="button" data-step>Step</button>
@@ -15,23 +15,29 @@
   const ctx = canvas.getContext('2d')!;
   const play = lab.querySelector<HTMLButtonElement>('[data-play]')!;
   const output = lab.querySelector('output')!;
-  const cols = 60, rows = 20;
+  const cols = 72, rows = 24;
+  const pitch = canvas.width / cols;
+  const colors = ['#292925', '#3b2b21', '#523422', '#78462c', '#b86a44', '#ffc097'];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let running = !reducedMotion.matches;
   let cells = new Uint8Array(cols * rows);
+  const trails = new Uint8Array(cells.length);
   let generation = 0;
+  let roundAge = 0;
+  let quietSteps = 0;
   let timer: number | undefined;
 
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    cells.forEach((alive, i) => {
-      ctx.fillStyle = alive ? '#f19a6b' : '#292925';
-      ctx.fillRect(i % cols * 8, Math.floor(i / cols) * 8, 6, 6);
+    trails.forEach((shade, i) => {
+      ctx.fillStyle = colors[shade];
+      ctx.fillRect(i % cols * pitch, Math.floor(i / cols) * pitch, pitch - 2, pitch - 2);
     });
     output.textContent = 'Generation ' + generation;
   }
 
   function step() {
+    let changes = 0;
     const next = cells.map((alive, i) => {
       const x = i % cols, y = Math.floor(i / cols);
       let neighbors = 0;
@@ -40,16 +46,22 @@
           if (dx || dy) neighbors += cells[((y + dy + rows) % rows) * cols + (x + dx + cols) % cols];
         }
       }
-      return Number(neighbors === 3 || (alive && neighbors === 2));
+      const survives = Number(neighbors === 3 || (alive && neighbors === 2));
+      if (alive !== survives) changes++;
+      trails[i] = survives ? (alive ? 4 : 5) : Math.max(0, trails[i] - 1);
+      return survives;
     });
     cells = next;
     generation++;
+    roundAge++;
+    quietSteps = changes < 12 ? quietSteps + 1 : 0;
+    if (running && (quietSteps >= 16 || roundAge >= 500)) seed();
     draw();
   }
 
   function updatePlayback() {
     if (running && !document.hidden) {
-      timer ??= window.setInterval(step, 150);
+      timer ??= window.setInterval(step, 125);
     } else {
       window.clearInterval(timer);
       timer = undefined;
@@ -57,13 +69,23 @@
     play.textContent = running ? 'Pause' : 'Run';
   }
 
-  function reset() {
+  function seed() {
     cells.fill(0);
-    // The blinker sits outside the glider’s diagonal path, even after wraparound.
-    for (const [x, y] of [[8,3],[9,4],[7,5],[8,5],[9,5],[39,8],[40,8],[41,8]]) {
-      cells[y * cols + x] = 1;
+    // Space the clusters out so their edges can evolve and meet over time.
+    for (const [left, top] of [[3, 2], [23, 4], [49, 2], [11, 14], [35, 13], [57, 14]]) {
+      for (let y = top; y < top + 8; y++) {
+        for (let x = left; x < left + 11; x++) {
+          cells[y * cols + x] = Number(Math.random() < 0.36);
+        }
+      }
     }
+    trails.set(cells.map(alive => alive * 4));
+    quietSteps = roundAge = 0;
+  }
+
+  function reset() {
     generation = 0;
+    seed();
     draw();
   }
 

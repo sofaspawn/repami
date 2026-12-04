@@ -82,17 +82,25 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 55px; flex-wrap: wra
 .contact-platform { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .bio { animation: enter .55s ease-out both; }
+  .bio > * { animation: enter .55s ease-out both; }
+  .bio h1 { animation-delay: .07s; }
+  .bio .focus { animation-delay: .14s; }
+  .bio .actions { animation-delay: .21s; }
   .art { animation: enter .8s ease-out both; }
-  .torus { animation: settle 4s ease-out both; }
+  .torus { animation: settle 4.5s ease-out both; }
   a, button, .arrow { transition: color .17s, background-color .17s, transform .2s, border-color .17s; }
+  .actions a:hover { transform: translateY(-2px); }
   .list a:hover .arrow, .contact-link:hover .arrow { transform: translate(2px, -2px); }
   @supports (animation-timeline: view()) {
     .lab { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
   }
 }
 @keyframes enter { from { opacity: .35; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes settle { from { transform: rotate(-6deg); } to { transform: rotate(0); } }
+@keyframes settle {
+  0% { transform: translateY(5px) rotate(-4deg); opacity: .65; }
+  45% { transform: translateY(-3px) rotate(1deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(0); }
+}
 @media (max-width: 650px) {
   header { height: 62px; }
   .intro { display: block; position: relative; }
