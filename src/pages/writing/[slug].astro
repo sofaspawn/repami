@@ -1,0 +1,64 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { formatDate, getArticles, getProjects } from '../../lib/content';
+import { author, breadcrumbs } from '../../lib/schema';
+import { articlePath, basePath, canonical, name, projectPath } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map(article => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props as { article: CollectionEntry<'writing'> };
+const { Content, headings } = await render(article);
+const { title, description, updated } = article.data;
+const published = article.data.published!;
+const path = articlePath(article.id);
+const trail: [string, string][] = [['Writing', basePath('writing/')], [title, path]];
+const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const related = (await getProjects()).filter(project => article.data.relatedProjects.includes(project.id));
+const structured = [
+  breadcrumbs(...trail),
+  {
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    url: canonical(path),
+    mainEntityOfPage: canonical(path),
+    datePublished: published.toISOString(),
+    dateModified: (updated ?? published).toISOString(),
+    author: author(),
+    image: canonical(basePath('assets/social.jpg')),
+    inLanguage: 'en',
+  },
+];
+---
+<Site title={title + ' · Hardik Yadav'} {description} {path} {structured} article={{ published, updated }}>
+  <article class="article-body">
+    <div class="page-intro">
+      <Breadcrumbs items={trail} />
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <p class="entry-meta">
+        <a href={basePath()}>{name}</a> · <time datetime={published.toISOString()}>{formatDate(published)}</time>
+        {updated && <> · Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>}
+      </p>
+    </div>
+    {sections.length > 1 && (
+      <nav class="toc" aria-label="Table of contents">
+        <h2>On this page</h2>
+        <ol>
+          {sections.map(({ depth, slug, text }) => <li class:list={{ 'toc-child': depth === 3 }}><a href={'#' + slug}>{text}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    <div class="prose"><Content /></div>
+    {related.length > 0 && (
+      <section class="prose" aria-labelledby="related-projects">
+        <h2 id="related-projects">Related projects</h2>
+        <ul>{related.map(project => <li><a href={projectPath(project.id)}>{project.data.title}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Site>

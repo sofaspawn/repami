@@ -1,0 +1,28 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getProjects } from '../../lib/content';
+import { breadcrumbs } from '../../lib/schema';
+import { basePath } from '../../lib/site';
+
+const projects = await getProjects();
+const path = basePath('projects/');
+const trail: [string, string][] = [['Projects', path]];
+---
+<Site
+  title="Engineering Projects · Hardik Yadav"
+  description="Project notes on a Rust terminal emulator, peer-to-peer file sharing, WebAssembly image processing, and backend engineering."
+  {path}
+  structured={[breadcrumbs(...trail)]}
+>
+  <div class="page-intro">
+    <Breadcrumbs items={trail} />
+    <h1>Projects</h1>
+    <p>What I built, how it works, and the decisions that mattered along the way.</p>
+  </div>
+  <section class="profile-section" aria-labelledby="case-studies">
+    <h2 id="case-studies">Case studies</h2>
+    <ProjectList {projects} />
+  </section>
+</Site>

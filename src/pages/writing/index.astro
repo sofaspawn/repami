@@ -1,0 +1,39 @@
+---
+import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { formatDate, getArticles } from '../../lib/content';
+import { breadcrumbs } from '../../lib/schema';
+import { articlePath, basePath } from '../../lib/site';
+
+const articles = await getArticles();
+const path = basePath('writing/');
+const trail: [string, string][] = [['Writing', path]];
+---
+<Site
+  title="Engineering Notes · Hardik Yadav"
+  description="Hardik Yadav’s writing space for notes on agent execution, LLM evaluations, Rust systems programming, and developer tools."
+  {path}
+  structured={[breadcrumbs(...trail)]}
+>
+  <div class="page-intro">
+    <Breadcrumbs items={trail} />
+    <h1>Engineering notes</h1>
+    <p>I write to work through what I’m building and where my assumptions break.</p>
+  </div>
+  <section class="profile-section prose" aria-labelledby="notes">
+    <h2 id="notes">Notes</h2>
+    {articles.length > 0 ? (
+      <ul class="notes-list">
+        {articles.map(({ id, data }) => (
+          <li>
+            <a href={articlePath(id)}>{data.title}</a>
+            <time datetime={data.published!.toISOString()}>{formatDate(data.published!)}</time>
+            <p>{data.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>I haven’t published a note yet. The <a href={basePath('projects/')}>project case studies</a> have the engineering details of what I’ve built so far.</p>
+    )}
+  </section>
+</Site>

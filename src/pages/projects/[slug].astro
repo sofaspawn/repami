@@ -1,0 +1,58 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PixelComparison from '../../components/PixelComparison.astro';
+import { getArticles, getProjects } from '../../lib/content';
+import { author, breadcrumbs } from '../../lib/schema';
+import { articlePath, basePath, canonical, projectPath } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map(project => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const { Content } = await render(project);
+const { id, data } = project;
+const path = projectPath(id);
+const trail: [string, string][] = [['Projects', basePath('projects/')], [data.title, path]];
+const notes = (await getArticles()).filter(article => article.data.relatedProjects.includes(id));
+const software = {
+  '@type': 'SoftwareSourceCode',
+  name: data.title,
+  description: data.description,
+  url: canonical(path),
+  codeRepository: data.repository,
+  programmingLanguage: data.technologies[0],
+  runtimePlatform: id === 'pxlate' ? 'WebAssembly' : undefined,
+  contributor: author(),
+};
+---
+<Site title={data.seoTitle + ' · Hardik Yadav'} description={data.description} {path} structured={[breadcrumbs(...trail), software]}>
+  <article class="article-body">
+    <div class="page-intro">
+      <Breadcrumbs items={trail} />
+      <h1>{data.title}</h1>
+      <p>{data.description}</p>
+      <p class="entry-meta">{data.status} · {data.technologies.join(' / ')}</p>
+      <div class="hero-links">
+        <a href={data.repository}>View source ↗</a>
+        {data.demo && <a href={data.demo}>{data.demoLabel ?? 'View demo'} ↗</a>}
+      </div>
+    </div>
+    {id === 'zmux' && (
+      <figure class="project-figure">
+        <img src={basePath('assets/zmux.webp')} width="1000" height="660" alt="zmux welcome screen with a workspace sidebar and controls for terminal tabs and workspaces" />
+        <figcaption>The zmux welcome screen and workspace sidebar.</figcaption>
+      </figure>
+    )}
+    {id === 'pxlate' && <PixelComparison />}
+    <div class="prose"><Content /></div>
+    {notes.length > 0 && (
+      <section class="prose" aria-labelledby="related-notes">
+        <h2 id="related-notes">Related notes</h2>
+        <ul>{notes.map(note => <li><a href={articlePath(note.id)}>{note.data.title}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Site>

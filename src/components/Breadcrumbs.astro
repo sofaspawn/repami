@@ -1,0 +1,15 @@
+---
+import { basePath } from '../lib/site';
+const { items } = Astro.props as { items: [string, string][] };
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href={basePath()}>Home</a></li>
+    {items.map(([label, url], index) => (
+      <li>
+        <span aria-hidden="true">/</span>
+        {index === items.length - 1 ? <span aria-current="page">{label}</span> : <a href={url}>{label}</a>}
+      </li>
+    ))}
+  </ol>
+</nav>
