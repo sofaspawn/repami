@@ -14,8 +14,8 @@ const avatar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/assets/avatar.jpg
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111110">
-  <meta name="description" content="Hardik (sofaspawn) builds developer tools, graphics experiments, and real-time web projects. Explore selected work and an open-source contribution to Zed.">
-  <title>Hardik (sofaspawn) · Software Portfolio</title>
+  <meta name="description" content="Hardik (sofaspawn) is open to roles in AI agent architecture and evaluation. Explore projects in evidence-backed lookups, model-assisted workflows, and retrieval.">
+  <title>Hardik (sofaspawn) · Agent Architecture &amp; Evals</title>
   <link rel="icon" href={avatar}>
 </head>
 <body id="top">
@@ -30,23 +30,24 @@ const avatar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/assets/avatar.jpg
       <div class="bio">
         <span class="prompt"><b>~</b> / whoami</span>
         <h1 id="name">hardik<span class="dot">.</span></h1>
-        <p>I build command-line tools, graphics experiments, and real-time web apps. You’ll find most of my terminal projects written in Rust.</p>
-        <div class="actions"><a class="primary" href="#projects">Explore projects ↓</a><a href="https://github.com/sofaspawn">GitHub ↗</a></div>
+        <p class="focus">Agent architecture &amp; evals</p>
+        <p>I’m interested in how agents use tools, what they do when a tool fails, and how to measure whether a change actually improves the workflow.</p>
+        <div class="actions"><a class="primary" href="#projects">Explore projects ↓</a><a href="#contact">Get in touch ↓</a></div>
       </div>
       <Torus />
     </section>
     <section id="about" class="profile-section" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
       <div class="about-copy">
-        <p>I like taking a small idea far enough to see it work. With <a href="#projects">pxlate</a>, that meant turning image-processing experiments into a command-line tool for making pixel art. I also built a 2D collision simulation in Go, where I can see how the rules I write play out on screen.</p>
-        <p>Other projects have taken me into search and real-time web apps. I built a local text search engine to see how TF-IDF ranks documents, and a watch party app to work through how playback stays in sync across browsers.</p>
-        <p>I’ve also contributed to Zed. My first merged PR documented how its bounded soft-wrap setting works. I enjoy the small details that make a developer tool easier to pick up and use.</p>
+        <p>I’m looking for roles in agent architecture and evaluation. I’m drawn to the parts that make an agent dependable in practice: deciding what belongs in a model call, what a tool can verify, and what the system should do when evidence is missing.</p>
+        <p>Signalpost is one example. It looks up Norwegian company records and attaches a source to each fact. Its offline tests use mocked registry responses to exercise cases like missing records and upstream outages. On a road-maintenance prototype, I built a timestamp validator that checks evidence from multiple sources before a recording date can influence the workflow.</p>
+        <p>Those projects shape what I want to evaluate in agent systems: whether an answer follows from the evidence, whether the workflow handles failures predictably, and which changes improve results on repeatable cases. Outside that work, I build Rust tools like pxlate and have contributed documentation to Zed.</p>
       </div>
     </section>
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-bar"><h2 id="projects-title">Selected projects</h2><a href="https://github.com/sofaspawn?tab=repositories">all repos ↗</a></div>
-      <PixelComparison />
       <ProjectList />
+      <PixelComparison />
     </section>
     <section id="open-source" class="profile-section" aria-labelledby="open-source-title">
       <h2 id="open-source-title">Open source</h2>
@@ -64,7 +65,10 @@ const avatar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/assets/avatar.jpg
       <LifePlayground />
     </section>
     <footer id="contact">
-      <h2>Get in touch</h2>
+      <div>
+        <h2>Get in touch</h2>
+        <p>Open to roles in agent architecture, evals, and AI tooling.</p>
+      </div>
       <div class="contact-links">
         <a class="contact-link" href="mailto:h.m1nus.work@gmail.com"><span>Email</span><span class="arrow" aria-hidden="true">↗</span></a>
         <a class="contact-link contact-social" href="https://x.com/sofaspawn">
