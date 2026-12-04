@@ -1,0 +1,18 @@
+<article class="feature">
+  <div class="comparison">
+    <img src="/assets/source.jpeg" alt="Original illustrated portrait" />
+    <img class="processed" src="/assets/pxlate.png" alt="The same portrait pixelated with pxlate" />
+    <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+    <input type="range" value="55" min="0" max="100" aria-label="Percentage of pixelated image shown" />
+  </div>
+  <div class="feature-copy">
+    <span class="eyebrow">Featured project</span>
+    <h3>pxlate</h3>
+    <p>A Rust CLI for turning images into pixel art. Drag across the portrait to compare its output with the original.</p>
+    <a class="text-link" href="https://github.com/sofaspawn/pxlate">View repository ↗</a>
+  </div>
+</article>
+<script>
+  const slider = document.querySelector<HTMLInputElement>('.comparison input')!;
+  slider.addEventListener('input', () => slider.parentElement!.style.setProperty('--split', slider.value + '%'));
+</script>

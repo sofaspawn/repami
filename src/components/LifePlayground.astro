@@ -1,0 +1,73 @@
+<div class="lab">
+  <h3>Conway’s Game of Life</h3>
+  <p>A small browser edition of my terminal simulation. Watch a glider cross the grid and a blinker oscillate in place.</p>
+  <canvas width="480" height="144" aria-label="Conway’s Game of Life simulation"></canvas>
+  <div class="controls">
+    <button type="button" data-play>Run</button>
+    <button type="button" data-step>Step</button>
+    <button type="button" data-reset>Reset</button>
+    <output aria-live="off">Generation 0</output>
+  </div>
+</div>
+<script>
+  const lab = document.querySelector('.lab')!;
+  const canvas = lab.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const play = lab.querySelector<HTMLButtonElement>('[data-play]')!;
+  const output = lab.querySelector('output')!;
+  const cols = 60, rows = 18;
+  let cells = new Uint8Array(cols * rows);
+  let generation = 0;
+  let timer: number | undefined;
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    cells.forEach((alive, i) => {
+      ctx.fillStyle = alive ? '#f19a6b' : '#292925';
+      ctx.fillRect(i % cols * 8, Math.floor(i / cols) * 8, 6, 6);
+    });
+    output.textContent = 'Generation ' + generation;
+  }
+
+  function step() {
+    const next = cells.map((alive, i) => {
+      const x = i % cols, y = Math.floor(i / cols);
+      let neighbors = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx || dy) neighbors += cells[((y + dy + rows) % rows) * cols + (x + dx + cols) % cols];
+        }
+      }
+      return Number(neighbors === 3 || (alive && neighbors === 2));
+    });
+    cells = next;
+    generation++;
+    draw();
+  }
+
+  function pause() {
+    window.clearInterval(timer);
+    timer = undefined;
+    play.textContent = 'Run';
+  }
+
+  function reset() {
+    pause();
+    cells.fill(0);
+    for (const [x, y] of [[8,3],[9,4],[7,5],[8,5],[9,5],[34,8],[35,8],[36,8]]) {
+      cells[y * cols + x] = 1;
+    }
+    generation = 0;
+    draw();
+  }
+
+  play.addEventListener('click', () => {
+    if (timer !== undefined) return pause();
+    timer = window.setInterval(step, 180);
+    play.textContent = 'Pause';
+  });
+  lab.querySelector('[data-step]')!.addEventListener('click', () => { pause(); step(); });
+  lab.querySelector('[data-reset]')!.addEventListener('click', reset);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  reset();
+</script>

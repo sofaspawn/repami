@@ -1,0 +1,47 @@
+---
+import '../styles/site.css';
+import Torus from '../components/Torus.astro';
+import PixelComparison from '../components/PixelComparison.astro';
+import ProjectList from '../components/ProjectList.astro';
+import LifePlayground from '../components/LifePlayground.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="Hardik (sofaspawn) builds command-line tools, graphics experiments, and software in Rust, Go, and C. Explore selected projects and get in touch.">
+  <title>hardik / sofaspawn</title>
+  <link rel="icon" href="/assets/avatar.jpg">
+
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="#top"><img src="/assets/avatar.jpg" alt="" width="30" height="30">sofaspawn<span class="dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="#projects">projects</a><a href="#playground">playground</a><a href="#contact">contact</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="name">
+      <div class="bio">
+        <span class="prompt"><b>~</b> / whoami</span>
+        <h1 id="name">hardik<span class="dot">.</span></h1>
+        <p>I build command-line tools and graphics experiments, mostly in Rust. Sometimes that means writing a shell. Sometimes it means making pixels do strange things.</p>
+        <div class="actions"><a class="primary" href="#projects">Explore projects ↓</a><a href="https://github.com/sofaspawn">GitHub ↗</a></div>
+      </div>
+      <Torus />
+
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-bar"><h2 id="projects-title">Selected projects</h2><a href="https://github.com/sofaspawn?tab=repositories">all repos ↗</a></div>
+      <PixelComparison />
+      <ProjectList />
+    </section>
+    <section id="playground">
+      <div class="section-bar"><h2>Playground</h2><a href="https://github.com/sofaspawn/gameoflifers">Rust project ↗</a></div>
+      <LifePlayground />
+    </section>
+    <footer id="contact"><h2>Get in touch</h2><div><a href="mailto:h.m1nus.work@gmail.com">email ↗</a><a href="https://x.com/sofaspawn">x / twitter ↗</a></div></footer>
+  </main>
+</body>
+</html>
