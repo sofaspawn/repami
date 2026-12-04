@@ -1,10 +1,10 @@
 ---
 title: ShellShare
 seoTitle: ShellShare, peer-to-peer file sharing in Rust
-description: A Rust CLI for tracker-based peer discovery and direct TCP file transfers, built with GDG VIT.
+description: A Rust CLI for tracker-based peer discovery and direct TCP file transfers.
 technologies: [Rust, TCP]
 order: 20
-status: University project
+status: Collaborative networking prototype
 repository: https://github.com/GDGVIT/p2p-share-backend
 demo: https://github.com/GDGVIT/p2p-share-backend/blob/dev/shellshare_demo.mp4
 demoLabel: Watch repository demo

@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Torus from '../components/Torus.astro';
 import ProjectList from '../components/ProjectList.astro';
+import PixelComparison from '../components/PixelComparison.astro';
 import LifePlayground from '../components/LifePlayground.astro';
 import { getProjects } from '../lib/content';
 import { author } from '../lib/schema';
@@ -9,8 +10,8 @@ import { basePath, canonical, email, name, personId, profiles } from '../lib/sit
 
 const path = basePath();
 const url = canonical(path);
-const title = 'Hardik Yadav — Systems, Backend & AI Infrastructure';
-const description = 'Hardik Yadav is a Computer Science undergraduate at VIT working with Rust and backend systems and exploring AI agent runtimes, reliability, and LLM evaluations.';
+const title = name + ' — Systems, Backend & AI Infrastructure';
+const description = 'Hardik builds Rust and backend software and explores AI agent runtimes, execution reliability, and LLM evaluations.';
 const structured = [
   {
     ...author(),
@@ -18,7 +19,6 @@ const structured = [
     image: canonical(basePath('assets/avatar.jpg')),
     description,
     sameAs: Object.values(profiles),
-    affiliation: { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology', url: 'https://vit.ac.in/' },
   },
   {
     '@type': 'WebSite',
@@ -43,9 +43,9 @@ const projects = await getProjects();
 <Site {title} {description} {path} {structured}>
   <section class="intro" aria-labelledby="name">
     <div class="bio">
-      <h1 id="name">Hardik Yadav<span class="dot" aria-hidden="true">.</span></h1>
+      <h1 id="name">{name}<span class="dot" aria-hidden="true">.</span></h1>
       <p class="focus">Systems, backend &amp; AI infrastructure</p>
-      <p>I’m a Computer Science undergraduate at VIT. I like building things from scratch, and I’m currently exploring how AI agents run, recover from failures, and get evaluated.</p>
+      <p>I like building things from scratch. Right now I’m exploring how AI agents run, recover from failures, and get evaluated.</p>
       <div class="hero-links">
         {Object.entries(profiles).map(([label, url]) => <a href={url}>{label} ↗</a>)}
         <a href={email}>Email ↗</a>
@@ -58,7 +58,7 @@ const projects = await getProjects();
   <section id="about" class="profile-section" aria-labelledby="about-title">
     <h2 id="about-title">About</h2>
     <div class="prose">
-      <p>I study Computer Science at VIT, specialising in Information Security. Rust drew me into systems programming. When an abstraction hides how a process stays alive or how bytes get from one machine to another, I like building the smallest version I can and seeing where it breaks.</p>
+      <p>Rust drew me into systems programming. When an abstraction hides how a process stays alive or how bytes get from one machine to another, I like building the smallest version I can and seeing where it breaks.</p>
       <p>Building terminal tools, networked software, and image-processing code has made me pay attention to what happens between the happy paths. I’m bringing that curiosity to AI infrastructure. Long-running agents have state to keep, tools that can fail, and behaviour that’s hard to reproduce. I’d like to get better at building and measuring those systems.</p>
     </div>
   </section>
@@ -69,6 +69,7 @@ const projects = await getProjects();
       <a href={basePath('projects/')}>Project index →</a>
     </div>
     <ProjectList {projects} />
+    <PixelComparison heading="h3" />
   </section>
 
   <section id="focus" class="profile-section" aria-labelledby="focus-title">
@@ -85,20 +86,6 @@ const projects = await getProjects();
       <div>
         <h3>Systems and backend engineering</h3>
         <p>My projects cover Rust, Python, and Go, with work in networking, backend APIs, terminal tooling, and WebAssembly. I’m interested in concurrency, event-driven architectures, and distributed systems, and I like measuring performance before trying to improve it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" class="profile-section" aria-labelledby="experience-title">
-    <h2 id="experience-title">University engineering</h2>
-    <div class="focus-areas">
-      <div>
-        <h3>Google Developer Groups VIT</h3>
-        <p>Built <a href={basePath('projects/shellshare/')}>ShellShare</a> with GDG VIT, working on the Rust command-line interface and the tracker and peer entry points, then fixing integration issues and recording the demo.</p>
-      </div>
-      <div>
-        <h3>CodeChef VIT</h3>
-        <p>Contributed to the <a href={basePath('projects/clueminati/')}>Clueminati event platform</a>, including team workflows, question delivery, submission history, and documentation for contributors.</p>
       </div>
     </div>
   </section>

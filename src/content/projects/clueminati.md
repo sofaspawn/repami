@@ -1,10 +1,10 @@
 ---
 title: Clueminati 3.0
-seoTitle: Clueminati 3.0, the CodeChef VIT event platform
-description: CodeChef VIT’s treasure-hunt platform, with team registration, QR-based challenges, and scorekeeping in Next.js and MongoDB.
+seoTitle: Clueminati 3.0, an event platform built with Next.js
+description: A treasure-hunt platform, with team registration, QR-based challenges, and scorekeeping in Next.js and MongoDB.
 technologies: [TypeScript, Next.js, MongoDB]
 order: 40
-status: Deployed university event platform
+status: Deployed event platform
 repository: https://github.com/CodeChefVIT/clueminati-2025
 demo: https://clueminati.codechefvit.com/
 demoLabel: Visit the event site
@@ -12,7 +12,7 @@ demoLabel: Visit the event site
 
 ## Software for a live event
 
-Clueminati is CodeChef VIT’s treasure hunt. The event had over 1,000 participants. Players can create or join teams, scan QR codes for challenges, and submit answers. Organisers use separate views to manage teams and scoring. The live event meant registration, question delivery, and scorekeeping all had to fit the same workflow.
+Clueminati is a team-based treasure hunt. The event had over 1,000 participants. Players can create or join teams, scan QR codes for challenges, and submit answers. Organisers use separate views to manage teams and scoring. The live event meant registration, question delivery, and scorekeeping all had to fit the same workflow.
 
 ## How it works
 

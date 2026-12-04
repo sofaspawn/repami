@@ -15,7 +15,7 @@ const { title, description, path, structured = [], article } = Astro.props;
 const url = canonical(path);
 const avatar = basePath('assets/avatar.jpg');
 const shareImage = canonical(basePath('assets/social.jpg'));
-const imageAlt = 'Hardik Yadav. Systems, backend and AI infrastructure.';
+const imageAlt = 'Hardik. Systems, backend and AI infrastructure.';
 const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': structured })
   .replace(/</g, '\\u003c');
 const googleVerification = import.meta.env.GOOGLE_SITE_VERIFICATION;

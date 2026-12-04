@@ -53,7 +53,9 @@ h3 { font-size: 18px; font-weight: 580; letter-spacing: -.035em; }
 .comparison input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .comparison:focus-within { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 1; }
 .feature-copy { padding: clamp(20px, 3vw, 36px); align-self: center; }
-.feature h2 { margin-bottom: 8px; }
+.feature h2, .feature h3 { margin-bottom: 8px; }
+.list + .feature { margin-top: 20px; }
+.feature .text-link { display: inline-block; margin-top: 12px; color: var(--accent); font-size: 13px; }
 .feature p, .list p, .lab p { font-size: 14px; }
 .list { margin-top: 12px; }
 .list a { padding: 16px 4px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; }

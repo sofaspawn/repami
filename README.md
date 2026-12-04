@@ -1,4 +1,4 @@
-# Hardik Yadav’s portfolio
+# Hardik’s portfolio
 
 Run `npm ci` and `npm run dev` for local editing. To test the GitHub Pages path, run `PAGES_BASE_PATH=/rep-a-mi/ npm run build`.
 

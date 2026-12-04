@@ -1,19 +1,24 @@
 ---
-const assets = import.meta.env.BASE_URL.replace(/\/$/, '') + '/assets';
+import { basePath, projectPath } from '../lib/site';
+const { heading: Heading = 'h2' } = Astro.props as { heading?: 'h2' | 'h3' };
 ---
 <article class="feature">
   <div class="comparison">
-    <img src={assets + '/source.jpeg'} width="525" height="680" loading="lazy" alt="Original illustrated portrait before image processing" />
-    <img class="processed" src={assets + '/pxlate.png'} width="525" height="679" loading="lazy" alt="The same portrait with blocky pixels and a reduced palette from the pxlate CLI" />
+    <img src={basePath('assets/source.jpeg')} width="525" height="680" loading="lazy" alt="Original illustrated portrait before image processing" />
+    <img class="processed" src={basePath('assets/pxlate.png')} width="525" height="679" loading="lazy" alt="The same portrait with blocky pixels and a reduced palette from the pxlate CLI" />
     <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
     <input type="range" value="55" min="0" max="100" aria-label="Percentage of pixelated image shown" />
   </div>
   <div class="feature-copy">
-    <h2>Pixel-art comparison</h2>
+    <Heading>{Heading === 'h3' ? 'pxlate demo' : 'Pixel-art comparison'}</Heading>
     <p>Use the slider to compare the original portrait with output from the Rust CLI.</p>
+    {Heading === 'h3' && <a class="text-link" href={projectPath('pxlate')}>Read the pxlate case study →</a>}
   </div>
 </article>
 <script>
-  const slider = document.querySelector<HTMLInputElement>('.comparison input')!;
-  slider.addEventListener('input', () => slider.parentElement!.style.setProperty('--split', slider.value + '%'));
+  for (const slider of document.querySelectorAll<HTMLInputElement>('.comparison input')) {
+    const update = () => slider.parentElement?.style.setProperty('--split', slider.value + '%');
+    slider.addEventListener('input', update);
+    update();
+  }
 </script>
