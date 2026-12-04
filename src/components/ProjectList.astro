@@ -1,16 +1,14 @@
 ---
 const projects = [
-  ['cush', 'A custom shell written in Rust.', 'Rust'],
-  ['tima', 'A graphical timer, clock, and stopwatch built with raylib.', 'Rust'],
-  ['cashmap', 'A hash map implemented from scratch in C.', 'C'],
-  ['servat', 'A video livestreaming project written in Go.', 'Go'],
-  ['srchngin_py', 'A local file indexer that ranks matches with TF-IDF.', 'Python'],
+  ['video-watchparty', 'Video Watch Party', 'Watch YouTube together with play, pause, and seek synchronized across browsers via Socket.IO.', 'TypeScript'],
+  ['gophrics-2.0', 'Gophrics 2.0', 'An interactive 2D simulation of particles colliding with walls and each other, built with Ebitengine.', 'Go'],
+  ['srchngin_py', 'SrchNgin', 'A local text search engine that tokenizes documents and ranks matches with TF-IDF.', 'Python'],
 ];
 ---
 <div class="list">
-  {projects.map(([name, summary, lang]) => (
-    <a href={'https://github.com/sofaspawn/' + name}>
-      <div><h3>{name}</h3><p>{summary}</p></div>
+  {projects.map(([repo, title, summary, lang]) => (
+    <a href={'https://github.com/sofaspawn/' + repo}>
+      <div><h3>{title}</h3><p>{summary}</p></div>
       <span class="project-meta"><small>{lang}</small><span class="arrow" aria-hidden="true">↗</span></span>
     </a>
   ))}

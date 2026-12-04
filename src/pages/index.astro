@@ -1,4 +1,5 @@
 ---
+import '@fontsource/space-mono/latin-700.css';
 import '../styles/site.css';
 import Torus from '../components/Torus.astro';
 import PixelComparison from '../components/PixelComparison.astro';
@@ -13,32 +14,52 @@ const avatar = import.meta.env.BASE_URL.replace(/\/$/, '') + '/assets/avatar.jpg
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111110">
-  <meta name="description" content="Hardik (sofaspawn) builds command-line tools, graphics experiments, and software in Rust, Go, and C. Explore selected projects and get in touch.">
-  <title>hardik / sofaspawn</title>
+  <meta name="description" content="Hardik (sofaspawn) builds developer tools, graphics experiments, and real-time web projects. Explore selected work and an open-source contribution to Zed.">
+  <title>Hardik (sofaspawn) · Software Portfolio</title>
   <link rel="icon" href={avatar}>
 </head>
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src={avatar} alt="" width="30" height="30">sofaspawn<span class="dot">.</span></a>
-    <nav aria-label="Main navigation"><a href="#projects">projects</a><a href="#playground">playground</a><a href="#contact">contact</a></nav>
+    <nav aria-label="Main navigation">
+      <a href="#about">about</a><a href="#projects">projects</a><a href="#open-source">open source</a><a href="#contact">contact</a>
+    </nav>
   </header>
   <main>
     <section class="intro" aria-labelledby="name">
       <div class="bio">
         <span class="prompt"><b>~</b> / whoami</span>
         <h1 id="name">hardik<span class="dot">.</span></h1>
-        <p>I build command-line tools and graphics experiments, mostly in Rust. Sometimes that means writing a shell. Sometimes it means making pixels do strange things.</p>
+        <p>I build command-line tools, graphics experiments, and real-time web apps. You’ll find most of my terminal projects written in Rust.</p>
         <div class="actions"><a class="primary" href="#projects">Explore projects ↓</a><a href="https://github.com/sofaspawn">GitHub ↗</a></div>
       </div>
       <Torus />
-
+    </section>
+    <section id="about" class="profile-section" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <div class="about-copy">
+        <p>I like taking a small idea far enough to see it work. With <a href="#projects">pxlate</a>, that meant turning image-processing experiments into a command-line tool for making pixel art. I also built a 2D collision simulation in Go, where I can see how the rules I write play out on screen.</p>
+        <p>Other projects have taken me into search and real-time web apps. I built a local text search engine to see how TF-IDF ranks documents, and a watch party app to work through how playback stays in sync across browsers.</p>
+        <p>I’ve also contributed to Zed. My first merged PR documented how its bounded soft-wrap setting works. I enjoy the small details that make a developer tool easier to pick up and use.</p>
+      </div>
     </section>
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-bar"><h2 id="projects-title">Selected projects</h2><a href="https://github.com/sofaspawn?tab=repositories">all repos ↗</a></div>
       <PixelComparison />
       <ProjectList />
     </section>
-    <section id="playground">
+    <section id="open-source" class="profile-section" aria-labelledby="open-source-title">
+      <h2 id="open-source-title">Open source</h2>
+      <a class="contribution" href="https://github.com/zed-industries/zed/pull/22430">
+        <div>
+          <span class="eyebrow">Zed · Merged PR #22430</span>
+          <h3>Documented bounded soft wrap</h3>
+          <p>Updated Zed’s settings documentation to explain the bounded mode for <code>soft_wrap</code>.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+    <section id="playground" class="profile-section">
       <div class="section-bar"><h2>Playground</h2><a href="https://github.com/sofaspawn/gameoflifers">Rust project ↗</a></div>
       <LifePlayground />
     </section>
