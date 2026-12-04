@@ -1,4 +1,15 @@
-<div class="art"><pre class="torus" aria-hidden="true">
+---
+const rows = [5, 9, 14, 22, 36, 58, 94, 152];
+const toBinary = (value: number) => value.toString(2).padStart(8, '0');
+---
+
+<div class="art" aria-hidden="true">
+  <div class="signal signal-upper">
+    {rows.map((value, index) => (
+      <span style={`--row: ${index}`}>{toBinary(value)}</span>
+    ))}
+  </div>
+  <pre class="torus">
 
 
 
@@ -32,4 +43,58 @@
                 *##############********+
 
 
-</pre></div>
+</pre>
+  <div class="signal signal-lower">
+    {rows.slice(0, 4).reverse().map((value, index) => (
+      <span style={`--row: ${index + 3}`}>{toBinary(value ^ (value >> 1))}</span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .art {
+    position: relative;
+    isolation: isolate;
+    pointer-events: none;
+  }
+
+  .signal {
+    position: absolute;
+    z-index: -1;
+    display: grid;
+    color: #a16b4b;
+    font: 700 8px/1.55 var(--mono);
+    letter-spacing: .3em;
+    user-select: none;
+  }
+
+  .signal-upper {
+    top: -12px;
+    right: 0;
+    text-align: right;
+  }
+
+  .signal-lower {
+    bottom: -4px;
+    left: 10px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .signal span {
+      animation: signal-sweep 2.1s ease-in-out calc(.2s + var(--row) * .23s) both;
+    }
+  }
+
+  @keyframes signal-sweep {
+    0% { opacity: .3; transform: translateX(5px); }
+    42% { color: #ffc097; opacity: 1; transform: translateX(0); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @media (max-width: 650px) {
+    .art { position: absolute; }
+    .signal { font-size: 6px; }
+    .signal-upper { top: -11px; }
+    .signal-lower { display: none; }
+  }
+</style>
